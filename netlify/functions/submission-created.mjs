@@ -4,6 +4,7 @@
 //   2. sends a welcome email straight away through Resend (resend.com), unless they were already subscribed.
 // Netlify environment variables:
 //   KIT_API_KEY, KIT_TAG_MONTHLY, KIT_TAG_REVIEWS, KIT_TAG_ES, KIT_TAG_RU   (Kit)
+//   KIT_TAG_EN (optional; defaults to the "English emails" tag, 26640516)
 //   RESEND_API_KEY                                                          (welcome email)
 // Anything missing is skipped; signups are always kept in Netlify Forms as well.
 
@@ -51,6 +52,9 @@ async function addToKit(email, lists, language) {
   if (lists.reviews) tags.push(process.env.KIT_TAG_REVIEWS);
   if (language === "es") tags.push(process.env.KIT_TAG_ES);
   if (language === "ru") tags.push(process.env.KIT_TAG_RU);
+  // Monthly roundups go out in EN, ES and RU (decided 30 Nov 2026). English readers get their own tag
+  // so the English roundup can be sent to "Monthly roundup + English emails" without reaching ES/RU readers.
+  if (language === "en") tags.push(process.env.KIT_TAG_EN || "26640516");
   for (const id of tags.filter(Boolean)) await kit(`/tags/${id}/subscribers`, { email_address: email });
   console.log(`Kit: ${email} ${already ? "updated" : "added"} with ${tags.filter(Boolean).length} tag(s)`);
   return already;
@@ -95,7 +99,7 @@ const COPY = {
     preheader: "Esto es lo que vas a recibir, y algunas cosas para descubrir mientras tanto.",
     hi: "¡Hola!", thanks: "¡Gracias por apuntarte a The Ticket Stub Diaries!",
     introOne: "Esto es a lo que te has apuntado:", introMany: "Esto es lo que vas a recibir:",
-    monthlyH: "El resumen mensual (de momento, en inglés)", monthlyB: "una vez al mes, qué espectáculos de Londres están a punto de cerrar (para que llegues a tiempo), qué se estrena y las grandes noticias de reparto.",
+    monthlyH: "El resumen mensual", monthlyB: "una vez al mes, qué espectáculos de Londres están a punto de cerrar (para que llegues a tiempo), qué se estrena y las grandes noticias de reparto.",
     reviewsH: "Nuevas reseñas (de momento, en inglés)", reviewsB: "un correo cada vez que publique una reseña nueva. Algunos meses habrá varias y otros ninguna. El teatro no es mi trabajo, ¡así que voy a ver funciones un poco cuando puedo!",
     meantime: "Mientras tanto:",
     links: [["¿No sabes qué ver? Haz el ", "test", "/where-to-start/", " y tendrás tres recomendaciones en menos de un minuto."],
@@ -109,7 +113,7 @@ const COPY = {
     preheader: "Вот что вас ждёт, и кое-что интересное на сайте, пока ждёте.",
     hi: "Привет!", thanks: "Спасибо, что подписались на The Ticket Stub Diaries!",
     introOne: "Вот на что вы подписались:", introMany: "Вот что вы будете получать:",
-    monthlyH: "Ежемесячный обзор (пока на английском)", monthlyB: "раз в месяц я рассказываю, какие лондонские спектакли скоро закрываются (чтобы вы успели), какие премьеры впереди и главные новости о составах.",
+    monthlyH: "Ежемесячный обзор", monthlyB: "раз в месяц я рассказываю, какие лондонские спектакли скоро закрываются (чтобы вы успели), какие премьеры впереди и главные новости о составах.",
     reviewsH: "Новые рецензии (пока на английском)", reviewsB: "письмо каждый раз, когда я публикую новую рецензию. В какие-то месяцы их будет несколько, в какие-то ни одной. Театр не моя основная работа, так что хожу на спектакли как получится!",
     meantime: "А пока:",
     links: [["Не знаете, что посмотреть? Пройдите ", "тест", "/where-to-start/", " и получите три варианта меньше чем за минуту."],
