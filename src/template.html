@@ -917,7 +917,7 @@ const WISHLIST = [
   { show: "Harry Potter and the Cursed Child", type: "play" }
 ];
 
-// What's on in London. Checked against London listings on 11 November 2026.
+// What's on in London. Checked against London listings on 30 November 2026.
 // closes = confirmed final performance; closesMonth = final month only; opens = first performance. No date = open-ended run.
 // Shows move between sections automatically by date, and drop off once they close.
 const WHATS_ON = [
@@ -940,17 +940,14 @@ const WHATS_ON = [
   {"show": "Sinatra The Musical", "type": "musical", "venue": "Aldwych Theatre"},
   {"show": "Avenue Q", "type": "musical", "venue": "Shaftesbury Theatre"},
   {"show": "Rent", "type": "musical", "venue": "Duke of York's Theatre"},
-  {"show": "Titanique", "type": "musical", "venue": "Criterion Theatre"},
+  {"show": "Titanique", "type": "musical", "venue": "Criterion Theatre", "closes": "2027-01-03"},
   {"show": "Come Alive! The Greatest Showman", "type": "musical", "venue": "Empress Museum"},
   {"show": "High School Musical", "type": "musical", "venue": "Troubadour Wembley Park Theatre"},
   {"show": "Showstopper! The Improvised Musical", "type": "musical", "venue": "Cambridge Theatre"},
   {"show": "Beetlejuice", "type": "musical", "venue": "Prince Edward Theatre", "closes": "2027-01-02", "stars": "David Fynn, Aimie Atkinson"},
   {"show": "Jesus Christ Superstar", "type": "musical", "venue": "Theatre Royal Drury Lane", "closes": "2027-01-09", "stars": "Sam Ryder"},
   {"show": "Into the Woods", "type": "musical", "venue": "Noël Coward Theatre", "closes": "2027-01-09"},
-  {"show": "Million Dollar Quartet", "type": "musical", "venue": "The Arts at Marble Arch", "closesMonth": "2026-12"},
-  {"show": "The Pianist", "type": "musical", "venue": "Park Theatre", "closesMonth": "2026-11", "stars": "Daniel Krikler"},
-  {"show": "Franz & Marie", "type": "musical", "venue": "Charing Cross Theatre", "closesMonth": "2026-11"},
-  {"show": "Ceilidh", "type": "musical", "venue": "Shoreditch Town Hall", "closesMonth": "2026-11"},
+  {"show": "Million Dollar Quartet", "type": "musical", "venue": "The Arts at Marble Arch", "closes": "2026-12-06"},
   {"show": "Harry Potter and the Cursed Child", "type": "play", "venue": "Palace Theatre", "note": "Now a one-part play"},
   {"show": "The Mousetrap", "type": "play", "venue": "St Martin's Theatre"},
   {"show": "The Play That Goes Wrong", "type": "play", "venue": "Duchess Theatre"},
@@ -960,6 +957,7 @@ const WHATS_ON = [
   {"show": "Paranormal Activity", "type": "play", "venue": "Ambassadors Theatre"},
   {"show": "Julius Caesar", "type": "play", "venue": "Shakespeare's Globe"},
   {"show": "Witness for the Prosecution", "type": "play", "venue": "London County Hall"},
+  {"show": "Who's Afraid of Virginia Woolf?", "type": "play", "venue": "@sohoplace", "closes": "2026-12-19", "stars": "Gillian Anderson, Billy Crudup"},
   {"show": "Hay Fever", "type": "play", "venue": "Wyndham's Theatre", "closes": "2026-12-12", "stars": "Christine Baranski, Richard E. Grant"},
   {"show": "The Standard of Living", "type": "play", "venue": "Theatre Royal Haymarket", "closes": "2026-12-12", "stars": "Rory Kinnear, Natalia Osipova"},
   {"show": "Stranger Things: The First Shadow", "type": "play", "venue": "Phoenix Theatre", "closes": "2026-12-27"},
@@ -969,15 +967,22 @@ const WHATS_ON = [
   {"show": "Nine Night", "type": "play", "venue": "Kiln Theatre", "opens": "2026-11-12"},
   {"show": "Cinderella", "type": "musical", "venue": "Lyric Hammersmith", "opens": "2026-11-14"},
   {"show": "One Day", "type": "musical", "venue": "Garrick Theatre", "opens": "2026-11-17"},
+  {"show": "Miss Bennet: Christmas at Pemberley", "type": "play", "venue": "Park Theatre", "opens": "2026-12-02"},
+  {"show": "The Rise and Fall of Little Voice", "type": "play", "venue": "National Theatre", "opens": "2026-12-02", "stars": "Francesca Mills"},
+  {"show": "Cinderella", "type": "musical", "venue": "London Palladium", "opens": "2026-12-05", "note": "The Palladium panto", "stars": "Julian Clary, Dawn French, Jennifer Saunders"},
+  {"show": "The King's Ransom", "type": "play", "venue": "Donmar Warehouse", "opens": "2026-12-05", "stars": "Charlie Cox"},
   {"show": "The Choir of Man", "type": "musical", "venue": "The Arts at Marble Arch", "opens": "2026-12-10"},
   {"show": "The Animals Come to the Table", "type": "play", "venue": "Shakespeare's Globe", "opens": "2026-12-11"},
+  {"show": "Private Jones", "type": "musical", "venue": "Southwark Playhouse Elephant", "opens": "2026-12-14"},
   {"show": "Christmas Carol Goes Wrong", "type": "play", "venue": "Wyndham's Theatre", "opens": "2026-12-18"},
   {"show": "The Seagull", "type": "play", "venue": "Shakespeare's Globe", "opens": "2027-01-15"},
   {"show": "The Guilty", "type": "play", "venue": "Harold Pinter Theatre", "opens": "2027-01-16", "stars": "Russell Tovey"},
   {"show": "Wild About You", "type": "musical", "venue": "Charing Cross Theatre", "opens": "2027-01-18"},
   {"show": "Dirty Dancing", "type": "musical", "venue": "Prince Edward Theatre", "opens": "2027-01-19"},
+  {"show": "Redcliffe", "type": "musical", "venue": "Criterion Theatre", "opens": "2027-01-28", "stars": "Jordan Luke Gage"},
   {"show": "John Proctor is the Villain", "type": "play", "venue": "Wyndham's Theatre", "opens": "2027-02-02"},
   {"show": "Billy Elliot", "type": "musical", "venue": "Adelphi Theatre", "opens": "2027-02-12"},
+  {"show": "The Popinjay Cavalier", "type": "play", "venue": "Phoenix Theatre", "opens": "2027-02-23", "closes": "2027-06-13", "stars": "Sacha Baron Cohen"},
   {"show": "King John", "type": "play", "venue": "Shakespeare's Globe", "opens": "2027-02-20"},
   {"show": "The Notebook", "type": "musical", "venue": "Judi Dench Theatre", "opens": "2027-03-10"},
   {"show": "Berlin", "type": "play", "venue": "Kiln Theatre", "opens": "2027-03-11"},
@@ -988,7 +993,7 @@ const WHATS_ON = [
   {"show": "Charlie and the Chocolate Factory", "type": "musical", "venue": "London Coliseum", "opens": "2027-06-04"},
   {"show": "The Truth", "type": "play", "venue": "Theatre Royal Haymarket", "opens": "2027-07-29"}
 ];
-const WO_CHECKED = { en: "11 November 2026", es: "11 de noviembre de 2026", ru: "11 ноября 2026" };
+const WO_CHECKED = { en: "30 November 2026", es: "30 de noviembre de 2026", ru: "30 ноября 2026" };
 const TODAY = new Date(); TODAY.setHours(0, 0, 0, 0);
 const endOf = e => e.closes ? new Date(e.closes + "T00:00:00") : e.closesMonth ? new Date(+e.closesMonth.slice(0, 4), +e.closesMonth.slice(5, 7), 0) : null;
 const isRunning = e => (!e.opens || new Date(e.opens + "T00:00:00") <= TODAY) && (!endOf(e) || endOf(e) >= TODAY);
